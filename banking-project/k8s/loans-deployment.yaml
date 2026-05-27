@@ -1,0 +1,50 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: loans
+  namespace: banking
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: loan-service
+
+  template:
+    metadata:
+      labels:
+        app: loan-service
+
+    spec:
+      containers:
+      - name: loan-service
+        image: vallivamsi/loan-service:v1
+
+        ports:
+        - containerPort: 3000
+
+        env:
+        - name: DB_HOST
+          valueFrom:
+            configMapKeyRef:
+              name: banking-config
+              key: DB_HOST
+
+        - name: DB_PORT
+          valueFrom:
+            configMapKeyRef:
+              name: banking-config
+              key: DB_PORT
+
+        - name: APP_ENV
+          valueFrom:
+            configMapKeyRef:
+              name: banking-config
+              key: APP_ENV
+
+        - name: DB_PASSWORD
+          valueFrom:
+            secretKeyRef:
+              name: mysql-secret
+              key: MYSQL_ROOT_PASSWORD
+

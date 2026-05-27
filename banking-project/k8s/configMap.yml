@@ -1,0 +1,20 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: banking-config
+  namespace: banking
+
+data:
+  # Database
+  DB_HOST: mysql-0.mysql
+  DB_PORT: "3306"
+  DB_NAME: bankdb
+
+  # Environment
+  APP_ENV: banking
+
+  # Microservice URLs (internal cluster DNS) 
+  ACCOUNTS_SERVICE_URL: http://accounts-service:3000
+  PAYMENTS_SERVICE_URL: http://payments-service:3000
+  LOANS_SERVICE_URL: http://loans-service:3000
+  USERS_SERVICE_URL: http://users-service:3000

@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: notifications-service
+  namespace: banking
+
+spec:
+  selector:
+    app: notification-service
+
+  ports:
+    - port: 3000 
+      targetPort: 3000
+
